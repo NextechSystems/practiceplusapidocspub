@@ -3634,15 +3634,21 @@ GET https://api.pm.nextech.com/api/patient-type/2
 <td>No</td>
 </tr>
 <tr>
+<td>appointmentType.id</td>
+<td>query</td>
+<td>The ID of the appointment type.</td>
+<td>No</td>
+</tr>
+<tr>
 <td>practitioner.id</td>
 <td>query</td>
-<td>The id of the appointment&#39;s practitioner</td>
+<td>The ID of the appointment&#39;s provider (Practitioner resource). Only provider resources are supported.</td>
 <td>No</td>
 </tr>
 <tr>
 <td>practitioner.name</td>
 <td>query</td>
-<td>The first or last name of the appointment&#39;s practitioner</td>
+<td>The name of the appointment&#39;s provider schedule resource. Only provider resources are supported.</td>
 <td>No</td>
 </tr>
 <tr>
@@ -4580,10 +4586,22 @@ PATCH https://api.pm.nextech.com/api/Appointment/31115
 <td>The practice the slot will be for.</td>
 <td>N</td>
 </tr>
+<tr>
+<td>schedule-slot-type</td>
+<td>query</td>
+<td>Filters slots by type: <code>AnySlotType</code> (default) includes non-templated slots and templated slots that follow template rules; <code>OnlyTemplatedSlots</code> excludes non-templated slots; <code>OnlyNonTemplatedSlots</code> excludes templated slots.</td>
+<td>N</td>
+</tr>
 </tbody></table>
 <p>&nbsp;</p>
 <h4 id="multiple-search-values">Multiple Search Values</h4>
-<p>Multiple search values are supported for all fields except dates. To use multiple values, a comma should be placed in between the values you would like to search for. Alternatively the query parameter may be provided twice separated by an &amp;. These methods of searching results in the values being ORed together.</p>
+<p>For <code>schedule.actor</code>, comma-separated practitioners return slots for any of the specified practitioners. Repeating <code>schedule.actor</code> for individual practitioners returns slots available for all of them. Multiple <code>practice-id</code> values may be comma-separated or provided in repeated parameters. <code>appointment-type</code> and <code>schedule-slot-type</code> accept one value each.</p>
+
+<h4 id="example-get-templated-slots">Example: Get templated slots for an appointment type at a location</h4>
+<pre class="center-column">
+    GET https://api.pm.nextech.com/api/slot?start=ge2020-12-01&start=lt2021-01-01&schedule.actor=location/15&appointment-type=appointment-type/2&schedule-slot-type=OnlyTemplatedSlots
+</pre>
+<p>&nbsp;</p>
 
 <h4 id="example-get-slots-for-consult-existing-patient-in-december-at-dougs-office">Example: Get all available slots for Consult Existing Patient type appointment in December 2020 at Dougs Office for any practitioner</h4>
 <pre class="center-column">
@@ -4592,12 +4610,12 @@ PATCH https://api.pm.nextech.com/api/Appointment/31115
 <p>&nbsp;</p>
 <h4 id="example-get-slots-for-dr-smith-and-dr-jones-at-west-location">Example: Get all available slots for Dr. Smith or Dr. Jones at the West location using comma separation</h4>
 <pre class="center-column">
-    GET https://api.pm.nextech.com/api/slot?start=ge2020-01-01&start=lt2021-01-01&schedule.actor=location/7&schedule.actor=practitioner/15, practitioner/17
+    GET https://api.pm.nextech.com/api/slot?start=ge2020-01-01&start=lt2021-01-01&schedule.actor=location/7&schedule.actor=practitioner/15,practitioner/17&appointment-type=appointment-type/2
 </pre>
 <p>&nbsp;</p>
-<h4 id="example-get-slots-for-dr-smith-and-dr-jones-at-west-location">Example: Get all available slots for Dr. Smith or Dr. Jones at the West location using &amp;</h4>
+<h4 id="example-get-common-slots-for-dr-smith-and-dr-jones-at-west-location">Example: Get slots available for both Dr. Smith and Dr. Jones at the West location using &amp;</h4>
 <pre class="center-column">
-    GET https://api.pm.nextech.com/api/slot?start=ge2020-01-01&start=lt2021-01-01&schedule.actor=location/7&schedule.actor=practitioner/15&schedule.actor=practitioner/17
+    GET https://api.pm.nextech.com/api/slot?start=ge2020-01-01&start=lt2021-01-01&schedule.actor=location/7&schedule.actor=practitioner/15&schedule.actor=practitioner/17&appointment-type=appointment-type/2
 </pre>
 <p>&nbsp;</p>
 <h3 id="remarks">Remarks</h3>
